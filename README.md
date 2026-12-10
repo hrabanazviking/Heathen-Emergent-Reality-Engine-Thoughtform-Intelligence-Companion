@@ -1,4 +1,3 @@
----
 
 ![https://github.com/hrabanazviking/Heathen-Emergent-Reality-Engine-Thoughtform-Intelligence-Companion/blob/main/image-27-heretic.jpg](https://github.com/hrabanazviking/Heathen-Emergent-Reality-Engine-Thoughtform-Intelligence-Companion/blob/main/image-27-heretic.jpg)
 
@@ -263,6 +262,16 @@ Built with fire and silicon by Volmarr the Modern Viking.
 ---
 
 *Star this repo if you feel the call.*
+
+---
+
+## ☕ Support the Project
+
+If you enjoy my open-source projects and want to help support continued development, research, testing, and experimentation, you can leave a tip through PayPal:
+
+**[Support my work on PayPal.Me](https://www.paypal.com/paypalme/volmarrwyrd)**
+
+Support is always appreciated, but never required. Using, sharing, testing, contributing to, or starring the projects helps too. 🖤⚙️ᚱ
 
 ---
 
