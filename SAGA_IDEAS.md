@@ -175,3 +175,15 @@ Default branch `main` at [`c3668f1e796a`](https://github.com/hrabanazviking/Heat
 3. In logger.configure_logging, make timestamp offset explicit in the human formatter for cross-device log correlation; test fixed clock values across two fictional time zones.
 4. In logger.configure_logging, register a display name for the custom TRACE numeric level so logs consistently show the intended label; test a synthetic log record at that level.
 5. In logger.configure_logging, separate application-owned handler initialization from merely detecting any existing handlers, so embedding in another Python process does not mistakenly skip required setup; test a preexisting unrelated handler and repeated calls with an owned handler.
+
+## 2026-12-28
+
+Default branch `main` at [`45a6e03fbafb`](https://github.com/hrabanazviking/Heathen-Emergent-Reality-Engine-Thoughtform-Intelligence-Companion/tree/45a6e03fbafba2003558e1bc2d93a1cfb035866d); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/heretic/grunnr/paths.py and logger.py.
+
+1. In src/heretic/grunnr/paths.py heretic_config_dir, heretic_data_dir and heretic_log_dir, require platform environment directory overrides to resolve as absolute paths or use an explicit diagnostic/fallback; synthetic relative XDG_DATA_HOME and absolute roots prove no accidental cwd-relative state.
+2. In src/heretic/grunnr/paths.py heretic_config_dir/heretic_data_dir, detect conflicting operator-supplied config and runtime roots even though the data_dir contract says they are distinct; fixture same XDG root and separate roots, preserving a diagnostic rather than creating directories.
+3. In src/heretic/grunnr/paths.py resolve_env_var, set a precise token recognition contract for malformed interpolation strings before credential use; verify an unset valid reference, literal escaped dollar, and incomplete ${ token remain distinguishable without logging values.
+
+Limitations: Static source review only; no tests run or repository changes.
