@@ -187,3 +187,15 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/her
 3. In src/heretic/grunnr/paths.py resolve_env_var, set a precise token recognition contract for malformed interpolation strings before credential use; verify an unset valid reference, literal escaped dollar, and incomplete ${ token remain distinguishable without logging values.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+## 2026-12-29
+
+Default branch `main` at [`be4410c1e3c5`](https://github.com/hrabanazviking/Heathen-Emergent-Reality-Engine-Thoughtform-Intelligence-Companion/tree/be4410c1e3c59b2959f0256b1ac2d9682687871f); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/heretic/grunnr/config.py..
+
+1. In src/heretic/grunnr/config.py _hydrate_config, reject a present malformed non-mapping top-level layer rather than silently ignoring it as if absent; test a scalar layer and a missing layer.
+2. In _hydrate_config, provide an optional collection of unknown-key paths without raw values while retaining permissive forward compatibility; test a nested misspelling and a future top-level field.
+3. In _resolve_config_path, distinguish existing directory paths from files and report the attempted precedence level on rejection; fixture a directory named heretic.yaml and a normal explicit file.
+
+Limitations: Static source review only; no tests run or repository changes.
