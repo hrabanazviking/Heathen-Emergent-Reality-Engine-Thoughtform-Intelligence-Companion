@@ -199,3 +199,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/her
 3. In _resolve_config_path, distinguish existing directory paths from files and report the attempted precedence level on rejection; fixture a directory named heretic.yaml and a normal explicit file.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+
+## 2026-12-30
+
+Default branch `main` at [`0e591032d9ae`](https://github.com/hrabanazviking/Heathen-Emergent-Reality-Engine-Thoughtform-Intelligence-Companion/tree/0e591032d9aea0007a987ff6312665d5f335b06f); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/heretic/grunnr/config.py and rodd/config_model.py; cumulative ledger; second sample: src/heretic/grunnr/paths.py, src/heretic/grunnr/logger.py
+
+1. **src/heretic/grunnr/config.py _merge_dict_into_dataclass** — Require nested dataclass fields to receive mappings when overrides are supplied, rejecting scalar replacement with field-path context
+   - Payoff: Preserves typed object graph after hydration
+   - Check: Fixture scalar bifrost.tailscale versus valid mapping.
+2. **src/heretic/grunnr/config.py _hydrate_config** — Normalize an accepted numeric config_version into the declared canonical string before runtime consumers see it
+   - Payoff: Prevents accepted compatibility values from changing field type
+   - Check: Compare YAML number 1 and string '1' outputs.
+3. **src/heretic/grunnr/config.py _expand_env_vars_in_config** — Validate API key reference field is a string before regex substitution
+   - Payoff: Avoids raw type errors on YAML numbers or lists
+   - Check: Fixture synthetic integer, list and normal placeholder.
+4. **src/heretic/rodd/config_model.py RoddTtsConfig.__post_init__** — Validate allowed model identifiers before synthesis rather than accepting unsupported values
+   - Payoff: Reports unknown model at configuration time
+   - Check: Test turbo, tts, multilingual and invalid model enum.
+5. **src/heretic/rodd/config_model.py RoddTtsConfig.__post_init__** — Require integer chunk_min_chars, rejecting bool and fractional inputs rather than merely comparing against one
+   - Payoff: Stabilizes downstream text-chunk logic
+   - Check: Test true, 1.5, 1 and ordinary 80.
+6. **src/heretic/rodd/config_model.py RoddTtsConfig.__post_init__** — Check URL structure and supported scheme of configured endpoint without contacting it
+   - Payoff: Catches malformed endpoint before runtime networking
+   - Check: Test fictitious HTTPS URL, whitespace-only, and unsupported scheme.
+7. **src/heretic/grunnr/paths.py resolve_env_var** — Distinguish an explicitly present empty secret value from absent variable using a separate validation policy for required credential fields
+   - Payoff: Avoids accepting empty credentials as operationally configured
+   - Check: Fixture unset, set empty and set nonempty placeholder under required policy.
+8. **src/heretic/grunnr/paths.py resolve_relative_path** — Reject empty config path before it resolves to data directory itself for file-valued settings
+   - Payoff: Prevents late generic file errors for omitted paths
+   - Check: Fixture empty file setting and ordinary relative file.
+9. **src/heretic/grunnr/logger.py configure_logging** — Record separately whether file logging was requested and whether it attached, preserving stderr operation and reporting missing file sink as degraded
+   - Payoff: Lets callers detect logging configuration shortfall without inspecting handler internals
+   - Check: Mock file handler OSError and successful setup.
+10. **src/heretic/grunnr/logger.py configure_logging** — Guard concurrent first-call configuration with a lock around handler registration rather than checking handlers alone
+   - Payoff: Avoids duplicate owned handlers on simultaneous startup calls
+   - Check: Barrier two synthetic callers and assert one stream-handler install.
+
+Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
+
