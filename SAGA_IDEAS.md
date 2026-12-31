@@ -240,3 +240,25 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/her
 
 Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`5371376f261f`](https://github.com/hrabanazviking/Heathen-Emergent-Reality-Engine-Thoughtform-Intelligence-Companion/tree/5371376f261f7688f667a1e6ad8e2b70c8d11c33); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/heretic/rodd/config_model.py RoddTtsConfig** — Validate top_p range in the same constructor as existing temperature checks
+   - Payoff: Rejects invalid sampling setup before backend requests
+   - Check: Fixture negative, zero, one and above-one values.
+2. **src/heretic/rodd/config_model.py RoddSttConfig** — Validate load_strategy enum on construction
+   - Payoff: Reports unsupported setup before model load
+   - Check: Test lazy, eager and typo.
+3. **src/heretic/grunnr/config.py _resolve_config_path** — Ensure directory candidate is a regular file before selecting it
+   - Payoff: Clarifies search fallback when expected config filename is a directory
+   - Check: Fixture directory and later regular file.
+4. **src/heretic/grunnr/config.py _parse_yaml_to_dict** — Expose source parser location in concise structured error
+   - Payoff: Improves editing diagnostics for malformed configuration
+   - Check: Mock broken mapping with known line number.
+
+Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
