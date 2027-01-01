@@ -262,3 +262,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Mock broken mapping with known line number.
 
 Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`032f8ca9c4e5`](https://github.com/hrabanazviking/Heathen-Emergent-Reality-Engine-Thoughtform-Intelligence-Companion/tree/032f8ca9c4e588b247cd37eea9a022e61dafe754); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/heretic/grunnr/paths.py heretic_config_dir** — Shared path resolver parity: Make default config search reuse canonical OS directory helper
+   - Payoff: Avoids divergent macOS and Windows location conventions
+   - Check: Mock OS platform and environment paths and compare both entrypoints..
+2. **src/heretic/grunnr/paths.py resolve_relative_path** — Absolute path normalization policy: Document and implement consistent normalization for absolute and relative configured paths
+   - Payoff: Avoids equivalent aliases producing different cache identifiers
+   - Check: Fixture lexical aliases under both branches..
+3. **src/heretic/grunnr/logger.py _level_from_string** — Whitespace-normalized level: Strip surrounding whitespace while mapping log-level enums
+   - Payoff: Avoids accidentally falling back to INFO for valid user-entered value
+   - Check: Check debug with whitespace and unknown value..
+4. **src/heretic/grunnr/logger.py configure_logging** — Trace level registration: Register TRACE's human-readable label explicitly when configuring logger
+   - Payoff: Makes diagnostic severity legible
+   - Check: Fixture trace-level log and debug-level log..
+5. **src/heretic/grunnr/logger.py configure_logging** — Timezone-aware timestamps: Publish UTC offset or explicit timezone marker in formatted dates
+   - Payoff: Makes multi-device log timelines easier to reconcile
+   - Check: Fixture same instant across two timezone settings..
+6. **src/heretic/grunnr/logger.py configure_logging** — Logging rotation configuration: Allow named validated size/count settings while preserving defaults
+   - Payoff: Supports low-storage hosts without editing source
+   - Check: Fake handler checks custom limits and default values..
+7. **src/heretic/grunnr/paths.py heretic_data_dir** — Data/config collision diagnostic: Report when explicit environment directory configuration resolves data and config to same location
+   - Payoff: Makes portability contract visible without changing directories
+   - Check: Mock same and distinct roots..
+8. **src/heretic/grunnr/config.py HereticConfig.default** — Default construction receipt: Expose schema version and layer names in a no-value config summary
+   - Payoff: Allows tooling determine expected layers without serialization of credentials
+   - Check: Compare default summary before and after modifying a fixture value..
+9. **src/heretic/grunnr/config.py _parse_yaml_to_dict** — Nonstring key diagnostic: Distinguish unsupported non-string keys as config schema errors instead of unknown-key values
+   - Payoff: Improves editing feedback for implicit YAML key typing
+   - Check: Fixture numeric key and explicit string keys..
+10. **src/heretic/grunnr/logger.py get_logger** — Root namespace consistency: Document and test root and child logger naming for imported plugin modules
+   - Payoff: Keeps cross-layer filtering coherent
+   - Check: Fixture heretic root, fully qualified and external module name..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
